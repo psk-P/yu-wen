@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12111a">
+<title>鱼问 · 十五道题</title>
+<meta name="description" content="十五道题，三条线：说得出口还是收着，敢不敢先期待，想靠近时往前一步还是退半步。八个结果，一个人写的。">
+<meta property="og:title" content="鱼问 · 十五道题">
+<meta property="og:description" content="十五道题，看你现在把一个人放在多远的地方。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#12111a;
+    --card:#1a1922;
+    --card2:#201e2b;
+    --line:#2a2836;
+    --ink:#ece9f2;
+    --ink2:#b3aec0;
+    --ink3:#8a8598;
+    --amber:#e8b45a;
+    --rose:#c98a92;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg)}
+  body{
+    color:var(--ink);
+    font-family:-apple-system,system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(232,180,90,.07), transparent 60%),
+      radial-gradient(700px 480px at 92% 8%, rgba(201,138,146,.06), transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:700px;margin:0 auto;padding:40px 24px calc(48px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+  .grow{flex:1}
+
+  h1{
+    font-family:"Songti SC","Times New Roman",serif;
+    font-size:clamp(30px,7vw,42px);font-weight:600;letter-spacing:.08em;
+    margin:0 0 10px;
+  }
+  .sub{color:var(--ink3);font-size:13px;letter-spacing:.22em;margin:0 0 34px;text-transform:uppercase}
+  .lead{color:var(--ink2);font-size:16px;margin:0 0 12px;max-width:34em}
+  .lead b{color:var(--ink);font-weight:500}
+  .note{color:var(--ink3);font-size:13.5px;line-height:1.75;max-width:34em}
+
+  .btn{
+    display:inline-block;border:0;border-radius:14px;
+    padding:16px 30px;font:inherit;font-size:16px;
+    background:var(--amber);color:#1a1409;font-weight:600;
+    letter-spacing:.04em;cursor:pointer;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{
+    display:inline-block;border:1px solid var(--line);border-radius:14px;
+    padding:13px 22px;background:transparent;color:var(--ink2);
+    font:inherit;font-size:14px;cursor:pointer;margin:0 10px 10px 0;
+  }
+  .btn-ghost:hover{border-color:var(--ink3);color:var(--ink)}
+
+  .bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:30px}
+  .bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .34s ease}
+  .step{color:var(--ink3);font-size:12px;letter-spacing:.24em;margin:0 0 16px}
+  .qtext{font-size:clamp(19px,4.4vw,24px);line-height:1.65;margin:0 0 28px;font-weight:500;max-width:24em}
+
+  .opts{display:flex;flex-direction:column;gap:10px;max-width:560px}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:13px;padding:15px 18px;
+    font:inherit;font-size:15.5px;line-height:1.6;cursor:pointer;
+    transition:border-color .14s, background .14s, transform .14s;
+  }
+  .opt:hover{border-color:#3d3a4d;background:var(--card2)}
+  .opt:active{transform:translateY(1px)}
+  .opt i{color:var(--ink3);font-style:normal;font-size:12.5px;line-height:2;min-width:14px;letter-spacing:.08em}
+  .back{background:none;border:0;color:var(--ink3);font:inherit;font-size:13px;padding:18px 2px 0;cursor:pointer}
+  .back:hover{color:var(--ink2)}
+
+  .kicker{color:var(--amber);font-size:12px;letter-spacing:.28em;margin:0 0 16px}
+  .type{
+    font-family:"Songti SC","Times New Roman",serif;
+    font-size:clamp(28px,6.4vw,38px);font-weight:600;letter-spacing:.04em;
+    margin:0 0 22px;line-height:1.35;
+  }
+  .body{color:#ded9e8;font-size:17px;line-height:1.95;margin:0 0 32px;max-width:33em}
+  .dims{border-top:1px solid var(--line);padding-top:22px;margin:0 0 26px;max-width:460px}
+  .dim{display:flex;align-items:center;gap:14px;margin-bottom:13px;font-size:13.5px;color:var(--ink2)}
+  .dim span:first-child{width:76px;color:var(--ink)}
+  .track{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+  .track i{display:block;height:100%;background:var(--rose);width:0}
+  .dim b{width:52px;text-align:right;font-weight:400;color:var(--ink3);font-size:12.5px}
+  .sig{color:var(--ink3);font-size:13px;line-height:1.8;border-left:2px solid rgba(232,180,90,.28);padding-left:14px;max-width:32em}
+
+  .foot{color:#6f6a7c;font-size:12px;letter-spacing:.06em;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+    background:var(--amber);color:#1a1409;font-size:13px;font-weight:600;
+    padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;
+    transition:opacity .2s, transform .2s;z-index:9;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .fade{animation:f .32s ease}
+  @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (max-width:420px){
+    .wrap{padding:28px 20px calc(40px + env(safe-area-inset-bottom))}
+    .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+
+  var QS = [
+    { d:"v", q:"半夜想起一件没说清的事，你会？", o:[
+      ["现在就发，哪怕对方已经睡了",2],
+      ["写在备忘录里，想好怎么说再发",1],
+      ["在脑子里过一遍怎么开口，然后算了",-1],
+      ["翻身睡觉，第二天当没这回事",-2] ] },
+    { d:"t", q:"有人答应了你一件事，你？", o:[
+      ["就当它会实现",2],
+      ["会信，心里留一句「万一」",1],
+      ["先做好它不实现的准备",-1],
+      ["干脆不抱希望，省得难受",-2] ] },
+    { d:"n", q:"你想找一个人说话，但不确定对方忙不忙？", o:[
+      ["直接发，忙就等",2],
+      ["先发一句轻的试探",1],
+      ["等对方先发来",-1],
+      ["把想说的话放着，等下次",-2] ] },
+    { d:"v", q:"有人替你做了一件小事，你？", o:[
+      ["立刻道谢，并且把为什么谢说清楚",2],
+      ["说一句谢谢",1],
+      ["记着，以后找机会还回去",-1],
+      ["心里想一下，嘴上不提",-2] ] },
+    { d:"t", q:"一条重要的消息发出去了，等回复时你？", o:[
+      ["该干嘛干嘛，相信对方会回",2],
+      ["过一会儿看一眼",1],
+      ["开始想是不是哪里说错了",-1],
+      ["已经在心里备好了最坏的答案",-2] ] },
+    { d:"n", q:"你和一个人相处得正好的时候，你？", o:[
+      ["会往前一步，想更近一点",2],
+      ["会享受，但也想再确认一下",1],
+      ["会有一瞬间想退开",-1],
+      ["会提前留好退路",-2] ] },
+    { d:"v", q:"你不高兴的时候？", o:[
+      ["直接告诉对方哪句话让你不舒服",2],
+      ["绕个圈子提一下",1],
+      ["等对方自己发现",-1],
+      ["谁都不说，自己消化",-2] ] },
+    { d:"t", q:"认识一个新朋友，你？", o:[
+      ["默认对方是好人",2],
+      ["先友好，再慢慢观察",1],
+      ["保持礼貌，不急着交底",-1],
+      ["先想清楚对方图什么",-2] ] },
+    { d:"n", q:"有人对你好，你第一反应是？", o:[
+      ["接下来",2],
+      ["高兴，也想着怎么还",1],
+      ["有点不习惯",-1],
+      ["会想这是不是暂时的",-2] ] },
+    { d:"v", q:"被人当面夸，你？", o:[
+      ["大方接住，顺便夸回去",2],
+      ["说声谢谢，有点不习惯",1],
+      ["笑一下，把话题转走",-1],
+      ["觉得对方只是客气",-2] ] },
+    { d:"t", q:"明天有一件你期待的事，今晚你？", o:[
+      ["会想它，而且想得挺好",2],
+      ["睡前想一下，还挺开心",1],
+      ["尽量不去想，免得到时候落差",-1],
+      ["先在脑子里把它搞砸的样子演一遍",-2] ] },
+    { d:"n", q:"分别的时候，你？", o:[
+      ["说「下次什么时候见」",2],
+      ["说「走了」，但会回头",1],
+      ["说「嗯，再见」",-1],
+      ["先走，不等对方转身",-2] ] },
+    { d:"v", q:"你真心想要一样东西，会？", o:[
+      ["直接说想要",2],
+      ["说得很随意，但意思到了",1],
+      ["提一句，看对方反应",-1],
+      ["不说，等别人看出来",-2] ] },
+    { d:"t", q:"上一次失望之后，你？", o:[
+      ["下次照样会期待",2],
+      ["会谨慎一点，但不至于不看",1],
+      ["会先打个折扣再期待",-1],
+      ["学会了不期待",-2] ] },
+    { d:"n", q:"你心里有人，你会？", o:[
+      ["让对方知道",2],
+      ["用做事让对方知道",1],
+      ["藏着，让对方猜",-1],
+      ["谁都不让知道，包括自己",-2] ] }
+  ];
+
+  var DIMS = [
+    { k:"v", pos:"说得出口", neg:"收着" },
+    { k:"t", pos:"敢期待", neg:"先不信" },
+    { k:"n", pos:"往前一步", neg:"退半步" }
+  ];
+
+  var TYPES = {
+    "111":{ name:"先举手的人", text:"你想要什么，多半当场就说了；说完也不见你后悔。你不太设防，不是看不懂人，是嫌猜来猜去太累。这样的人容易被当成冲动，其实你心里算得比谁都快，算完了还是决定先往前走。你吃的亏基本不在判断上，在你愿意先伸手。" },
+    "110":{ name:"交完底就退的人", text:"你把话都说出来了，说完又悄悄撤半步。这个不矛盾：交底是你给的诚意，退半步是你给自己留的气。你怕的不是被拒绝，是被接住之后发现接不住。所以每次说到最要紧的地方，你就把话头收住，改说别的。别人记住的是你的坦白，只有你知道，最要紧的那句常常留在最后没说完。" },
+    "101":{ name:"一边靠近一边核对的人", text:"你愿意走近，但每一步都在验：回消息的速度，说话的语气，有没有把你说过的事记着。你不是多疑，是被「想当然」伤过一次，于是学会了边走边看。有意思的是，你嘴上很主动，心里一直在等一个证据。等到了，你就很稳；等不到，你也不会问，只会慢慢把这一步收回去。" },
+    "100":{ name:"先把丑话说前面的人", text:"你习惯先泼一点冷水，再说想说的话。这样即使落空，也显得自己早有准备。你说话直，有时带刺，那多半是提前给自己铺的台阶——把最坏的先说出来，它就不那么疼。问题不在你会不会伤人，在你太早把门关上，别人往往还没走到门口。" },
+    "011":{ name:"假装路过的人", text:"你想要的东西不少，一样也不说。你更愿意「刚好」出现、「顺便」问一句、「恰好」在附近。你不怕被拒绝，你怕伸手的样子被人看见。所以你用一种很像巧合的方式靠近，再等对方先认出这是巧合之外的东西。有人认出来了，你嘴上会否认，心里松一口气。" },
+    "010":{ name:"留门的人", text:"你不催，不追，不解释。话只说七分，最后三分留着，像是在等对方自己走过来。你对人有耐心，也不小气，就是不肯先把「我在意」摆到桌上。那扇门其实一直开着，只是你不去门口站着——有人进来，你说「哦」；没人进来，你也不会说自己失望。" },
+    "001":{ name:"站在半步外的人", text:"你会走近，但总留下半步。那半步是给自己转身用的。你对人好，好得具体、周到、不留痕迹，却很少让人看见你真正想要什么。你怕麻烦别人，更怕别人一旦知道你有多在意，你就没有后路了。所以你站在半步外，既不算离开，也没真的进来。" },
+    "000":{ name:"把话折好收起来的人", text:"你话不多，心里却一直在说话。你会把想说的整理好、折起来、收进抽屉，然后在某个深夜自己翻出来看一遍。你不是不想说，是觉得说出来要么太重，要么太轻。别人以为你无所谓，其实你是把「有所谓」藏得最深的那个。你最擅长的，是把期待先降到不痛的程度，再看它能不能自己长回来。" }
+  };
+
+  var app = document.getElementById("app");
+  var toast = document.getElementById("toast");
+  var idx = 0, ans = [];
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";
+    });
+  }
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(say._t);
+    say._t = setTimeout(function(){ toast.classList.remove("on"); }, 1600);
+  }
+  function foot(){
+    return '<div class="foot">鱼问 · 十五道题 · 题目和结果都是一个人写的<br>没有账号，没有后台，不收集任何东西：算都在这台设备上算。</div>';
+  }
+
+  function renderIntro(){
+    var hash = (location.hash || "").replace("#","");
+    app.innerHTML = '<div class="fade">' +
+      '<h1>鱼问</h1>' +
+      '<p class="sub">十五道题 · 约一分钟</p>' +
+      '<p class="lead">每题只有一个问题：<b>你会怎么做。</b></p>' +
+      '<p class="lead">选项没有更好和更差的区别，只有像不像你。</p>' +
+      '<p class="lead">答完会给你一段话。不是夸你，是写题的人那边看到的你。</p>' +
+      '<div style="height:34px"></div>' +
+      '<button class="btn" id="go">开始</button>' +
+      '<div class="grow"></div>' +
+      '<p class="note" style="margin-top:40px">题目和八个结果都是我写的，不是从哪儿抄的。答得诚实，它才写得准。</p>' +
+      foot() +
+      '</div>';
+    document.getElementById("go").onclick = function(){ idx=0; ans=[]; if(location.hash) history.replaceState(null,"",location.pathname); renderQuestion(); };
+    if(hash && TYPES[hash]) renderResult(hash, true);
+  }
+
+  function renderQuestion(){
+    var q = QS[idx];
+    var pct = Math.round((idx/QS.length)*100);
+    var html = '<div class="fade">' +
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>' +
+      '<p class="step">'+("0"+(idx+1)).slice(-2)+" / "+QS.length+'</p>' +
+      '<p class="qtext">'+esc(q.q)+'</p>' +
+      '<div class="opts">';
+    q.o.forEach(function(o,i){
+      html += '<button class="opt" data-i="'+i+'"><i>'+"ABCD".charAt(i)+'</i><span>'+esc(o[0])+'</span></button>';
+    });
+    html += '</div>';
+    if(idx>0) html += '<button class="back" id="back">← 上一题</button>';
+    html += '</div>';
+    app.innerHTML = html;
+
+    [].forEach.call(app.querySelectorAll(".opt"), function(b){
+      b.onclick = function(){
+        ans[idx] = { d:q.d, s:q.o[Number(b.getAttribute("data-i"))][1] };
+        if(idx+1 < QS.length){ idx++; renderQuestion(); } else renderResult(null,false);
+      };
+    });
+    var back = document.getElementById("back");
+    if(back) back.onclick = function(){ idx--; renderQuestion(); };
+  }
+
+  function compute(){
+    var acc = {};
+    DIMS.forEach(function(d){ acc[d.k] = { pos:0, neg:0, first:0 }; });
+    ans.forEach(function(a){
+      if(!a) return;
+      var box = acc[a.d];
+      if(a.s>0){ box.pos += a.s; if(!box.first) box.first = 1; }
+      else if(a.s<0){ box.neg += -a.s; if(!box.first) box.first = -1; }
+    });
+    var key="", bars=[];
+    DIMS.forEach(function(d){
+      var b = acc[d.k];
+      var side = b.pos>b.neg ? 1 : b.neg>b.pos ? -1 : (b.first||1);
+      key += side>0 ? "1" : "0";
+      var total = b.pos+b.neg;
+      bars.push({ label: side>0?d.pos:d.neg, pct: total?Math.round(((side>0?b.pos:b.neg)/total)*100):50 });
+    });
+    return { key:key, bars:bars };
+  }
+
+  function renderResult(key, shared){
+    var bars = null;
+    if(!key){ var r = compute(); key = r.key; bars = r.bars; }
+    var type = TYPES[key] || TYPES["000"];
+    if(!shared) history.replaceState(null,"","#"+key);
+
+    var html = '<div class="fade">' +
+      '<p class="kicker">'+(shared?"别人发来的结果":"你的结果")+'</p>' +
+      '<h2 class="type">'+esc(type.name)+'</h2>' +
+      '<p class="body">'+esc(type.text)+'</p>';
+
+    if(bars){
+      html += '<div class="dims">';
+      bars.forEach(function(b){
+        html += '<div class="dim"><span>'+esc(b.label)+'</span><span class="track"><i style="width:'+b.pct+'%"></i></span><b>'+b.pct+'%</b></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<p class="sig">这套题是我写的，八个结果也是。它不分好坏，只是你现在的样子。<br>要是不服气，就重来一次——换个答法，结果会变，人不一定变。</p>' +
+      '<div style="height:30px"></div>' +
+      '<button class="btn" id="again">'+(shared?"自己也测一次":"重来一次")+'</button>' +
+      '<div style="height:18px"></div>' +
+      (shared?'':'<button class="btn-ghost" id="copy">复制结果文字</button><button class="btn-ghost" id="share">复制分享链接</button>') +
+      '<div class="grow"></div>' + foot() + '</div>';
+
+    app.innerHTML = html;
+    document.getElementById("again").onclick = function(){ idx=0; ans=[]; history.replaceState(null,"",location.pathname); renderIntro(); };
+
+    var copyBtn = document.getElementById("copy");
+    if(copyBtn) copyBtn.onclick = function(){
+      var t = type.name+"\n\n"+type.text+"\n\n——鱼问";
+      navigator.clipboard ? navigator.clipboard.writeText(t).then(function(){say("复制好了");},function(){say("复制失败，长按选中吧");}) : say("这台设备不支持自动复制");
+    };
+    var shareBtn = document.getElementById("share");
+    if(shareBtn) shareBtn.onclick = function(){
+      var u = location.origin + location.pathname + "#" + key;
+      navigator.clipboard ? navigator.clipboard.writeText(u).then(function(){say("链接复制好了");},function(){say("复制失败，长按地址栏吧");}) : say("这台设备不支持自动复制");
+    };
+  }
+
+  document.addEventListener("keydown", function(e){
+    var k = (e.key||"").toLowerCase();
+    var map = { "1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3 };
+    if(k in map && app.querySelector(".opts")){
+      var b = app.querySelectorAll(".opt")[map[k]];
+      if(b) b.click();
+    }
+    if(k==="backspace" && document.getElementById("back")){ e.preventDefault(); document.getElementById("back").click(); }
+  });
+
+  window.addEventListener("hashchange", function(){
+    var k = (location.hash || "").replace("#","");
+    if(TYPES[k]) renderResult(k, true);
+  });
+
+  renderIntro();
+})();
+</script>
+</body>
+</html>
